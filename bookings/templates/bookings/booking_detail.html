@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    {% if BOOKING %}
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>Your Booking</h3>
+            </div>
+            <div class="card-body">
+                <p><strong>Room Name:</strong> {{ BOOKING.room.name }}</p>
+                <p><strong>Date:</strong> {{ BOOKING.date }}</p>
+                <p><strong>Time:</strong> From {{ BOOKING.start_time }} to {{ BOOKING.end_time }}</p>
+                <p><strong>Created at:</strong> {{ BOOKING.created_at }}</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <div>
+                    <a href="{% url 'booking-update' BOOKING.pk %}" class="btn btn-sm btn-primary me-2">Edit</a>
+                    <a href="{% url 'booking-delete' BOOKING.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                </div>
+                <a href="{% url 'booking-list' %}" class="btn btn-sm btn-secondary">Back to list</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning" role="alert">
+            Booking not found.
+        </div>
+    {% endif %}
+</div>
+{% endblock content %}
+

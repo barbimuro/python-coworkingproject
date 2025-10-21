@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-4">
+    {% if ROOM %}
+        <div class="card shadow-lg mx-auto" style="max-width: 600px;">
+            <div class="card-body">
+                <h2 class="card-title mb-3">{{ ROOM.name }}</h2>
+                <p class="card-text"><strong>Location:</strong> {{ ROOM.location }}</p>
+                <p class="card-text"><strong>Capacity:</strong> {{ ROOM.capacity }}</p>
+                <p class="card-text"><strong>Description:</strong> {{ ROOM.description|default:"No description" }}</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <a href="{% url 'room-list' %}" class="btn btn-secondary btn-sm">Back to list</a>
+                {% if user.is_authenticated %}
+                    <div>
+                        <a href="{% url 'room-update' ROOM.pk %}" class="btn btn-warning btn-sm me-1">Edit</a>
+                        <a href="{% url 'room-delete' ROOM.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning text-center">Room not found.</div>
+    {% endif %}
+</div>
+{% endblock content %}
+
